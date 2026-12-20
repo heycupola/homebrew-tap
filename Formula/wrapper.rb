@@ -1,53 +1,49 @@
 # typed: false
 # frozen_string_literal: true
 
-# This formula is maintained via the heycupola/wrapper release workflow.
+# Maintained by the heycupola/wrapper release workflow.
 class Wrapper < Formula
-  desc "Securely host and attach your terminal sessions across devices"
-  homepage "https://www.wrapper.sh"
-  version "0.2.4"
-  license "MIT"
+  desc "Share a terminal with your own paired devices"
+  homepage "https://wrapper.sh"
+  version "0.3.0"
+  # Wrapper Source License 1.0: source-available, not an SPDX or OSI license.
+  license :cannot_represent
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/heycupola/wrapper/releases/download/v#{version}/wrapper-darwin-arm64.tar.gz"
-      sha256 "7e56c3438e49354b54fd8ea6874e58b2bc75c2524bd56e0ce0a196f9bd065180"
+      sha256 "12049dbbfd8d55b84e1ac42e0e893c145de938390d09479b31c6e7efed598a9b"
     else
       url "https://github.com/heycupola/wrapper/releases/download/v#{version}/wrapper-darwin-x86_64.tar.gz"
-      sha256 "6fd546d7f9482bf85d8d2f993cd9f445c936abbda2c28dac3d90773da60b92fc"
+      sha256 "3b05d3b6893b8be5f5614a0e3545995971d3e0c6ad758245090d13ad742ff697"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/heycupola/wrapper/releases/download/v#{version}/wrapper-linux-arm64.tar.gz"
-      sha256 "f1475913d74f01856f6a43b6ce84a0a398c6bed4f70e0957f427b4d34f144c29"
+      sha256 "7fb1ae3c695c570175c00afc44af900d4a2d45001df869ad328e4818fffd7567"
     else
       url "https://github.com/heycupola/wrapper/releases/download/v#{version}/wrapper-linux-x86_64.tar.gz"
-      sha256 "c1c6a767c6d14a3485f35668ddc24f97682b36cff2cad15152a10ac3024f306b"
+      sha256 "7b900ff6c1cc79010d0dccce067e78bea26433302075ef5415dc1386e276a87c"
     end
   end
 
   def install
-    # Homebrew flattens a single top-level directory, so `bin/` archives
-    # stage as `wrapper` + helper at the root.
-    cd "bin" if File.exist?("bin/wrapper")
-    bin.install "wrapper"
-    helpers = Dir["wrapper-pty-helper-*"]
-    odie "missing wrapper-pty-helper binary" if helpers.empty?
-    bin.install helpers
+    bin.install File.exist?("bin/wrapper") ? "bin/wrapper" : "wrapper"
   end
 
   def caveats
     <<~EOS
-      If you previously installed with curl, $HOME/.wrapper/bin may shadow this
-      Homebrew binary. `wrapper --version` then keeps reporting the curl version
-      after `brew upgrade`. Re-run the curl installer, or remove $HOME/.wrapper
-      and its PATH entry, then restart your shell.
+      Wrapper is source-available under the Wrapper Source License 1.0,
+      not an open source license. Run `wrapper license` to read the terms.
+
+      If you also installed with curl, $HOME/.wrapper/bin may shadow this
+      binary. Check `command -v wrapper` before upgrading.
     EOS
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/wrapper --version")
+    assert_equal version.to_s, shell_output("#{bin}/wrapper --version").strip
   end
 end
