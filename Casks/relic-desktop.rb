@@ -6,8 +6,8 @@
 # with the released version and SHA-256 filled in.
 
 cask "relic-desktop" do
-  version "0.1.0"
-  sha256 "c317327c0ecd19f42e458b99437737261c882a24d4b84cfc744e6c6fd073bbd5"
+  version "0.1.1"
+  sha256 "ca6b0b48ee837112e2fe5ba42fa3fa7e4d5fed4b768b5af775f049b6741bca16"
 
   url "https://github.com/heycupola/relic/releases/download/desktop-v#{version}/Relic-Desktop-#{version}.zip"
   name "Relic Desktop"
@@ -20,7 +20,7 @@ cask "relic-desktop" do
   end
 
   auto_updates true
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Relic Desktop.app"
 
