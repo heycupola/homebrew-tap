@@ -5,24 +5,24 @@
 class Relic < Formula
   desc "End-to-end encrypted secrets for developers and AI agents"
   homepage "https://withrelic.com"
-  version "0.20.2"
+  version "0.20.3"
   license "MIT"
   preserve_rpath
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/heycupola/relic/releases/download/v#{version}/relic-darwin-arm64.tar.gz"
-      sha256 "50b8b19afcf523dcb33608e7cf63005d4446d590ee55bda025eb3071168960dd"
+      sha256 "8a30ec599dac1c9437e30a0c62ffe266a1d547c6f86b817b857c7c150ed4137a"
     else
       url "https://github.com/heycupola/relic/releases/download/v#{version}/relic-darwin-x64.tar.gz"
-      sha256 "f3095dbe404d6c1a6a3d610506b90efdd8c951efc07499db70b305eb5badb81b"
+      sha256 "a58e74b0b18c4da583524a42fac71e2e077532d9f5a63142e0e803dbd7b3daa9"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
       url "https://github.com/heycupola/relic/releases/download/v#{version}/relic-linux-x64.tar.gz"
-      sha256 "8f069b157466afa13a0209ef0b17913caa009ac77973cb4a5f2ee9157c2f59d8"
+      sha256 "7bcea1de0971fb3f6b7a49d2afeeeeb5281e440c684a82139b07db2df9dd9bb8"
     end
   end
 
