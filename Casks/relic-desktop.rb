@@ -6,8 +6,8 @@
 # with the released version and SHA-256 filled in.
 
 cask "relic-desktop" do
-  version "0.3.0"
-  sha256 "d0a4b2c201aa374626a168bb234c4acd60d5aad4b071966023253091ab87f4ea"
+  version "0.4.0"
+  sha256 "bafa7537cf52c6435cca9f2c69f20d97be454dd5bbf9e45d22edd8cb17d0998d"
 
   url "https://github.com/heycupola/relic/releases/download/desktop-v#{version}/Relic-Desktop-#{version}.zip"
   name "Relic Desktop"
