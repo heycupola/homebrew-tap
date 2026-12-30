@@ -5,36 +5,36 @@
 class Wrapper < Formula
   desc "Share a terminal with your own paired devices"
   homepage "https://wrapper.sh"
-  version "0.5.0"
+  version "0.6.0"
   # Wrapper Source License 1.0: source-available, not an SPDX or OSI license.
   license :cannot_represent
 
   # Prebuilt, so installing needs no Xcode Command Line Tools.
   bottle do
-    root_url "https://github.com/heycupola/wrapper/releases/download/v0.5.0"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "38e8a26f4517cf92d3fa63eac373dfde818ff937afdaa75d512ab21643793475"
-    sha256 cellar: :any_skip_relocation, monterey:       "8221de9019d49388f4327f9f9ead9902a91984461f6eea490569d39a8f7a3af4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "7d32f331f6b055c04388b557dc5204b2befb99db2a081e9c83d0cfa9f1eefb09"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "47c8a6a47fc4ee99bc3bcf7f4d4556a3b922d862e6c532643755cf4609e73d1b"
+    root_url "https://github.com/heycupola/wrapper/releases/download/v0.6.0"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "3b764a61a97cc255b2fbafcd048d09b76dffa5e270e8b382d9303add88e8ca6f"
+    sha256 cellar: :any_skip_relocation, monterey:       "457f7157e3ef4edccf5c2e24b98e2598080ee9a79e7161d89db733280ba179d9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "39e86ed9f225f09d8b85b5437f548b856035f4c607b2634fb9f78c675ee2c6d2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "57f8b1cb910ceb80c611478ad7d3d3f78d10a544ee0c6f2ef60a4861b6385ab2"
   end
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/heycupola/wrapper/releases/download/v#{version}/wrapper-darwin-arm64.tar.gz"
-      sha256 "50dfd7776e4721c2204d5ca7742c8f9931236908d0e2c17ae577f1911e31e53c"
+      sha256 "3b8401fc8f641b22055a60ee6606af86fa983dc1133cf5ac8fd7897bb49ec747"
     else
       url "https://github.com/heycupola/wrapper/releases/download/v#{version}/wrapper-darwin-x86_64.tar.gz"
-      sha256 "ff1ca7a25b72808da443eba296101a99bfbc5b77a180781408762134119af7ea"
+      sha256 "5f845d5488b0005b134f559877349e2c305f96af70cda301af29c7d207882650"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/heycupola/wrapper/releases/download/v#{version}/wrapper-linux-arm64.tar.gz"
-      sha256 "9acc0844b5180b0cf9ccf20969c4ad19d280919bfddc6c8659c1c551bcd93545"
+      sha256 "4be7e3dea4f9dd11f9a61ba2d6fe41e240ef4f40caf84dd017721f882b20b3a3"
     else
       url "https://github.com/heycupola/wrapper/releases/download/v#{version}/wrapper-linux-x86_64.tar.gz"
-      sha256 "506b6b91016757b0ec59c16bb5bd80bc317002ec72d2a6e713964dbc6ad051c6"
+      sha256 "e90470e5818fec56ae1589bdffb9950eb5fb4e076b392da9cb16260324ab9f21"
     end
   end
 
